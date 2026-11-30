@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>¿Vamos a DOYO? 🥢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #fbf6ef 0%, #f3e8da 52%, #e8dccb 100%);
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --subtle: #78716c;
+      --accent: #b84314;
+      --accent-dark: #8f320d;
+      --accent-soft: #fff6f0;
+      --accent-border: #f8d4bc;
+      --surface: #faf8f5;
+      --surface-alt: #f4f0ea;
+      --border: #e7e2da;
+      --ink-dark: #191614;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button,
+    a,
+    label,
+    input {
+      touch-action: manipulation;
+    }
+
+    /* Resplandores cálidos sutiles en el fondo */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 290px;
+      height: 290px;
+      background: rgba(184, 67, 20, 0.13);
+      top: -65px;
+      right: -45px;
+    }
+
+    body::after {
+      width: 270px;
+      height: 270px;
+      background: rgba(180, 120, 40, 0.11);
+      bottom: -65px;
+      left: -45px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 50px -14px rgba(28, 25, 23, 0.15),
+        0 4px 16px rgba(28, 25, 23, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* Cabecera editorial */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--ink-dark) 0%, #28221e 58%, #3c170b 100%);
+      color: #fafaf9;
+      padding: 24px 24px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero-banner::after {
+      content: "🍜";
+      position: absolute;
+      right: 16px;
+      bottom: -10px;
+      font-size: 66px;
+      opacity: 0.14;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.11);
+      color: #fbd5be;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      border: 1px solid rgba(251, 213, 190, 0.22);
+    }
+
+    .step-indicator {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(250, 250, 249, 0.65);
+    }
+
+    .hero-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.18;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 22px 24px 26px;
+    }
+
+    .step {
+      animation: fadeSlide 0.32s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intro-copy {
+      color: var(--muted);
+      font-size: 14.8px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* Selector interactivo: Makis / Ramen / Ambos */
+    .vibe-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 18px;
+    }
+
+    .vibe-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vibe-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtle);
+    }
+
+    .vibe-tabs {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .vibe-tab {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .vibe-tab:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .vibe-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .vibe-note {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    /* Tarjeta del lugar */
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .place-info strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .place-info span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .place-hours {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .map-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .map-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .ps-note {
+      background: var(--surface-alt);
+      border: 1px dashed #d6cbc0;
+      border-radius: 13px;
+      padding: 11px 14px;
+      margin: -6px 0 18px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .ps-note strong {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(184, 67, 20, 0.48);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(184, 67, 20, 0.58);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: #d6d1c7;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 10px;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Paso 2: Días y calendario compacto */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .day-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #ffffff;
+    }
+
+    .day-option:hover {
+      border-color: var(--accent-border);
+    }
+
+    .day-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .day-option input[type="radio"] {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .day-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .day-slot {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .day-option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(184, 67, 20, 0.08);
+    }
+
+    .day-option:has(input:checked) .day-slot {
+      background: #fde5d5;
+      color: var(--accent-dark);
+    }
+
+    .calendar-drawer {
+      background: var(--surface);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: -2px;
+      animation: fadeSlide 0.24s ease forwards;
+    }
+
+    .calendar-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 7px;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="date"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 67, 20, 0.1);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 16px;
+      outline: none;
+      background: var(--surface);
+      transition: all 0.18s ease;
+    }
+
+    input[type="text"]::placeholder {
+      font-size: 14px;
+      color: var(--subtle);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(184, 67, 20, 0.1);
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: -8px;
+      margin-bottom: 14px;
+    }
+
+    /* Paso 3: Confirmación */
+    .success-box {
+      text-align: center;
+      padding: 4px 0;
+    }
+
+    .check-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .summary-box {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-key {
+      color: var(--subtle);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Recuadro notorio de cierre */
+    .callout-box {
+      background: linear-gradient(135deg, #fff5ed 0%, #ffeadb 100%);
+      border: 1.5px solid #f4b792;
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px -8px rgba(184, 67, 20, 0.25);
+    }
+
+    .callout-text {
+      color: var(--accent-dark);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .card-body {
+        padding: 20px 18px 22px;
+      }
+
+      .hero-banner {
+        padding: 20px 18px 18px;
+      }
+
+      .hero-title {
+        font-size: 23px;
+      }
+
+      .place-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .map-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card" aria-label="Invitación a DOYO Makis y Ramen">
+    <header class="hero-banner">
+      <div class="hero-top">
+        <span class="pill" id="banner-pill">🥢 Plan pendiente</span>
+        <span class="step-indicator" id="step-counter">1 / 3</span>
+      </div>
+      <h1 class="hero-title" id="banner-title">Oye, Nicolle 👋</h1>
+    </header>
+
+    <div class="card-body">
+      <!-- Audio oculto en segundo plano compatible con iOS y Android -->
+      <audio id="bg-music" src="cancion.mp3" autoplay loop preload="auto" playsinline webkit-playsinline style="display: none;"></audio>
+
+      <!-- PASO 1: MENSAJE Y LUGAR -->
+      <section id="step-1" class="step">
+        <p class="intro-copy">
+          Tanto me has hablado de este sitio que ya toca ir a comprobar si de verdad es tan bueno como dices. Sin vueltas: ¿vamos a comer ahí?
+        </p>
+
+        <!-- Selector interactivo sobre el antojo -->
+        <div class="vibe-section">
+          <div class="vibe-header">
+            <span class="vibe-label">Por qué este lugar</span>
+            <div class="vibe-tabs" role="tablist" aria-label="Motivos para ir a DOYO">
+              <button type="button" class="vibe-tab active" data-vibe="makis" onclick="setVibe('makis')">Makis</button>
+              <button type="button" class="vibe-tab" data-vibe="ramen" onclick="setVibe('ramen')">Ramen</button>
+              <button type="button" class="vibe-tab" data-vibe="ambos" onclick="setVibe('ambos')">Ambos</button>
+            </div>
+          </div>
+          <p class="vibe-note" id="vibe-text">
+            Si lo mencionas tanto por algo será. Toca probar qué tal están los makis y ver si pasan la prueba.
+          </p>
+        </div>
+
+        <div class="place-card">
+          <div class="place-info">
+            <strong>DOYO Makis y Ramen</strong>
+            <span>Av. Amancaes N° 400, Rímac</span>
+            <span class="place-hours">Abierto desde 12:30 p. m.</span>
+          </div>
+          <a href="https://maps.app.goo.gl/GnTgqPhc9gQxSvSx8" target="_blank" rel="noopener noreferrer" class="map-btn">
+            📍 Ver mapa
+          </a>
+        </div>
+
+        <p class="ps-note">
+          🥢 <strong>P. D.:</strong> Perdón, pero… ¿me enseñas a comer con palitos? 😅
+        </p>
+
+        <button type="button" class="btn" onclick="irPaso(2)">Elegir día →</button>
+      </section>
+
+      <!-- PASO 2: SELECCIÓN DE DÍA -->
+      <section id="step-2" class="step hidden">
+        <p class="intro-copy">
+          Elige el día que mejor se acomode a tu semana y luego vemos la hora exacta.
+        </p>
+
+        <form id="invite-form" novalidate>
+          <input type="hidden" id="vibe-hidden" name="Motivo_seleccionado" value="Makis">
+          <input type="hidden" id="dia-final-hidden" name="Fecha_confirmada" value="">
+
+          <div class="options">
+            <label class="day-option">
+              <div class="day-left">
+                <input type="radio" name="Dia_elegido" value="Este viernes" required onchange="actualizarOpcionDia()">
+                <span class="day-name">Este viernes</span>
+              </div>
+              <span class="day-slot">Noche</span>
+            </label>
+
+            <label class="day-option">
+              <div class="day-left">
+                <input type="radio" name="Dia_elegido" value="Este sábado" onchange="actualizarOpcionDia()">
+                <span class="day-name">Este sábado</span>
+              </div>
+              <span class="day-slot">Después del trabajo</span>
+            </label>
+
+            <label class="day-option">
+              <div class="day-left">
+                <input type="radio" name="Dia_elegido" value="Este domingo" onchange="actualizarOpcionDia()">
+                <span class="day-name">Este domingo</span>
+              </div>
+              <span class="day-slot">Tarde / Noche</span>
+            </label>
+
+            <label class="day-option" id="custom-day-card">
+              <div class="day-left">
+                <input type="radio" name="Dia_elegido" id="radio-otra-fecha" value="Otra fecha" onchange="actualizarOpcionDia()">
+                <span class="day-name">Elegir otra fecha</span>
+              </div>
+              <span class="day-slot" id="custom-date-badge">Calendario</span>
+            </label>
+
+            <div id="calendar-drawer" class="calendar-drawer hidden">
+              <label for="custom-date-input" class="calendar-label">Selecciona el día en el calendario:</label>
+              <input type="date" id="custom-date-input" onchange="actualizarEtiquetaCalendario()">
+            </div>
+          </div>
+
+          <input type="text" id="comentario-input" name="Comentario" placeholder="¿Alguna hora o algo que quieras pedir? (opcional)">
+
+          <div id="error-msg" class="error-msg hidden">
+            Elige un día antes de confirmar.
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn">Continuar →</button>
+          <button type="button" class="btn-ghost" onclick="irPaso(1)">← Volver</button>
+        </form>
+      </section>
+
+      <!-- PASO 3: CONFIRMACIÓN -->
+      <section id="step-3" class="step hidden success-box">
+        <div class="check-circle">✓</div>
+        <div class="summary-box" id="resumen-box"></div>
+
+        <div class="callout-box">
+          <p class="callout-text">
+            Queda anotado. Coordinamos bien la hora y paso por ti.
+          </p>
+        </div>
+
+        <a id="whatsapp-resend-btn" href="https://wa.me/51951711876" target="_blank" rel="noopener noreferrer" class="btn" style="display: block; text-decoration: none; margin-bottom: 10px;">
+          💬 Enviar respuesta por WhatsApp
+        </a>
+        <a href="https://maps.app.goo.gl/GnTgqPhc9gQxSvSx8" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display: block; text-decoration: none;">
+          📍 Abrir ubicación en Google Maps
+        </a>
+        <button type="button" class="btn-secondary" onclick="descargarRecordatorio()">
+          📅 Descargar recordatorio (.ics)
+        </button>
+        <button type="button" class="btn-ghost" onclick="reiniciarFlujo()">
+          Ver invitación de nuevo
+        </button>
+        <p class="status-note" id="envio-estado"></p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Datos personalizados de la invitación
+    const NOMBRE_INVITADA = "Nicolle";
+    const WHATSAPP_NUMERO = "51951711876";
+
+    const bannerConfig = {
+      1: { pill: "🥢 Plan pendiente", title: `Oye, ${NOMBRE_INVITADA} 👋`, counter: "1 / 3" },
+      2: { pill: "📅 Elige el día", title: "¿Qué día te queda bien?", counter: "2 / 3" },
+      3: { pill: "🙌 Listo", title: "¡Todo listo!", counter: "3 / 3" }
+    };
+
+    const vibeMessages = {
+      makis: "Si lo mencionas tanto por algo será. Toca probar qué tal están los makis y ver si pasan la prueba.",
+      ramen: "Un buen ramen siempre cae bien, más todavía si ya tienes el sitio recomendado.",
+      ambos: "Vamos sin medirnos: pedimos makis y ramen para probar lo mejor de la carta."
+    };
+
+    const vibeLabels = {
+      makis: "Makis",
+      ramen: "Ramen",
+      ambos: "Ambos"
+    };
+
+    let vibeActual = "makis";
+    let ultimoDiaElegido = "";
+    let ultimaNotaElegida = "Coordinemos la hora";
+    let fechaIsoElegida = "";
+
+    // Audio en segundo plano compatible con iOS Safari y Android Chrome
+    let musicaIniciada = false;
+    let intentandoReproducir = false;
+
+    function limpiarListenersAudio() {
+      document.removeEventListener("touchend", alPrimerToque);
+      document.removeEventListener("click", alPrimerToque);
+    }
+
+    function activarAudioFondo() {
+      if (musicaIniciada || intentandoReproducir) return;
+      const audio = document.getElementById("bg-music");
+      if (!audio) return;
+
+      if (!audio.paused) {
+        musicaIniciada = true;
+        limpiarListenersAudio();
+        return;
+      }
+
+      intentandoReproducir = true;
+      audio.volume = 0.5;
+
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            musicaIniciada = true;
+            intentandoReproducir = false;
+            limpiarListenersAudio();
+          })
+          .catch(() => {
+            intentandoReproducir = false;
+          });
+      } else {
+        intentandoReproducir = false;
+      }
+    }
+
+    function alPrimerToque() {
+      activarAudioFondo();
+    }
+
+    document.addEventListener("touchend", alPrimerToque, { passive: true });
+    document.addEventListener("click", alPrimerToque, { passive: true });
+
+    // Navegación entre los 3 pasos
+    function irPaso(numero) {
+      [1, 2, 3].forEach((n) => {
+        const sec = document.getElementById(`step-${n}`);
+        if (sec) {
+          sec.classList.toggle("hidden", n !== numero);
+        }
+      });
+
+      const cfg = bannerConfig[numero];
+      if (cfg) {
+        document.getElementById("banner-pill").textContent = cfg.pill;
+        document.getElementById("banner-title").textContent = cfg.title;
+        document.getElementById("step-counter").textContent = cfg.counter;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Selector de antojo en el Paso 1
+    function setVibe(vibe) {
+      if (!vibeMessages[vibe]) return;
+      vibeActual = vibe;
+
+      document.querySelectorAll(".vibe-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.vibe === vibe);
+      });
+
+      document.getElementById("vibe-text").textContent = vibeMessages[vibe];
+      document.getElementById("vibe-hidden").value = vibeLabels[vibe];
+    }
+
+    // Inicializar fecha mínima en el selector de calendario
+    (function inicializarCalendario() {
+      const dateInput = document.getElementById("custom-date-input");
+      if (!dateInput) return;
+      const hoy = new Date();
+      const yyyy = hoy.getFullYear();
+      const mm = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoy.getDate()).padStart(2, "0");
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    })();
+
+    function formatearFechaBonita(isoDate) {
+      if (!isoDate) return "";
+      const partes = isoDate.split("-");
+      if (partes.length !== 3) return isoDate;
+
+      const fecha = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+      const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+      const meses = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+      ];
+
+      return `${dias[fecha.getDay()]} ${fecha.getDate()} de ${meses[fecha.getMonth()]}`;
+    }
+
+    function actualizarOpcionDia() {
+      const seleccionado = document.querySelector('input[name="Dia_elegido"]:checked');
+      const drawer = document.getElementById("calendar-drawer");
+      const errorMsg = document.getElementById("error-msg");
+
+      if (errorMsg) errorMsg.classList.add("hidden");
+      if (!seleccionado) return;
+
+      if (seleccionado.value === "Otra fecha") {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function actualizarEtiquetaCalendario() {
+      const dateInput = document.getElementById("custom-date-input");
+      const badge = document.getElementById("custom-date-badge");
+      const radioOtra = document.getElementById("radio-otra-fecha");
+      const errorMsg = document.getElementById("error-msg");
+
+      if (radioOtra) radioOtra.checked = true;
+      if (errorMsg) errorMsg.classList.add("hidden");
+
+      if (dateInput && dateInput.value) {
+        badge.textContent = formatearFechaBonita(dateInput.value);
+      } else {
+        badge.textContent = "Calendario";
+      }
+    }
+
+    function construirEnlaceWhatsApp(dia, nota) {
+      const mensaje = [
+        `Hola! Ya elegí el plan para ir a DOYO Makis y Ramen 🥢`,
+        `• Día: ${dia}`,
+        `• Antojo: ${vibeLabels[vibeActual]}`,
+        `• Nota: ${nota}`
+      ].join("\n");
+
+      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    function escaparHtml(texto) {
+      return texto
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function mostrarResumenFinal(dia, nota, estadoTexto) {
+      const notaFinal = nota || "Coordinemos la hora";
+      ultimoDiaElegido = dia;
+      ultimaNotaElegida = notaFinal;
+
+      const resumenBox = document.getElementById("resumen-box");
+      resumenBox.innerHTML = `
+        <div class="summary-row">
+          <span class="summary-key">Lugar</span>
+          <span class="summary-val">DOYO Makis y Ramen</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">Día</span>
+          <span class="summary-val">${escaparHtml(dia)}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">Enfoque</span>
+          <span class="summary-val">${escaparHtml(vibeLabels[vibeActual])}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-key">Nota</span>
+          <span class="summary-val">${escaparHtml(notaFinal)}</span>
+        </div>
+      `;
+
+      const wspBtn = document.getElementById("whatsapp-resend-btn");
+      if (wspBtn) {
+        wspBtn.href = construirEnlaceWhatsApp(dia, notaFinal);
+      }
+
+      const estadoEl = document.getElementById("envio-estado");
+      if (estadoEl) {
+        estadoEl.textContent = estadoTexto;
+      }
+
+      irPaso(3);
+    }
+
+    // Envío del formulario del Paso 2 hacia el Paso 3
+    document.getElementById("invite-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const seleccionado = document.querySelector('input[name="Dia_elegido"]:checked');
+      const errorMsg = document.getElementById("error-msg");
+
+      if (!seleccionado) {
+        errorMsg.textContent = "Elige un día antes de continuar.";
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+
+      let diaFinalTexto = seleccionado.value;
+      fechaIsoElegida = "";
+
+      if (seleccionado.value === "Otra fecha") {
+        const rawDate = document.getElementById("custom-date-input").value;
+        if (!rawDate) {
+          errorMsg.textContent = "Selecciona una fecha en el calendario.";
+          errorMsg.classList.remove("hidden");
+          return;
+        }
+        fechaIsoElegida = rawDate;
+        diaFinalTexto = formatearFechaBonita(rawDate);
+      }
+
+      errorMsg.classList.add("hidden");
+      document.getElementById("dia-final-hidden").value = diaFinalTexto;
+
+      const comentario = document.getElementById("comentario-input").value.trim();
+      mostrarResumenFinal(
+        diaFinalTexto,
+        comentario,
+        "Toca el botón de arriba para enviarme tu elección por WhatsApp."
+      );
+    });
+
+    // Genera un archivo .ics compatible con Apple Calendar y Google Calendar
+    function obtenerFechaObjetivo() {
+      if (fechaIsoElegida) {
+        const p = fechaIsoElegida.split("-");
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      }
+
+      const hoy = new Date();
+      const mapaDias = {
+        "Este domingo": 0,
+        "Este viernes": 5,
+        "Este sábado": 6
+      };
+
+      const targetDow = mapaDias[ultimoDiaElegido];
+      if (typeof targetDow === "number") {
+        const diff = (targetDow - hoy.getDay() + 7) % 7 || 7;
+        const destino = new Date(hoy);
+        destino.setDate(hoy.getDate() + diff);
+        return destino;
+      }
+
+      const manana = new Date(hoy);
+      manana.setDate(hoy.getDate() + 1);
+      return manana;
+    }
+
+    function formatearICSLocal(fecha, horas, minutos) {
+      const yyyy = fecha.getFullYear();
+      const mm = String(fecha.getMonth() + 1).padStart(2, "0");
+      const dd = String(fecha.getDate()).padStart(2, "0");
+      const hh = String(horas).padStart(2, "0");
+      const min = String(minutos).padStart(2, "0");
+      return `${yyyy}${mm}${dd}T${hh}${min}00`;
+    }
+
+    function descargarRecordatorio() {
+      const fechaEvento = obtenerFechaObjetivo();
+      const dtStart = formatearICSLocal(fechaEvento, 19, 30);
+      const dtEnd = formatearICSLocal(fechaEvento, 21, 30);
+      const nowStamp = formatearICSLocal(new Date(), 12, 0);
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Invitacion DOYO//ES",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:doyo-${Date.now()}@invitacion`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        "SUMMARY:DOYO Makis y Ramen 🥢",
+        "LOCATION:Av. Amancaes N° 400, Rímac",
+        `DESCRIPTION:Plan: ${vibeLabels[vibeActual]} | Nota: ${ultimaNotaElegida}. Queda anotado, coordinamos bien la hora y paso por ti.`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Plan_DOYO_Makis_y_Ramen.ics";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function reiniciarFlujo() {
+      irPaso(1);
+    }
+  </script>
+</body>
+</html>
